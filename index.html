@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>360 Smart School</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/davidshimjs-qrcodejs@0.0.2/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.1.1/",
+    "react": "https://aistudiocdn.com/react@^19.1.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^0.15.0"
+  }
+}
+</script>
+<style>
+  @keyframes pulse {
+    0%, 100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    50% {
+      transform: scale(1.1);
+      opacity: 0.9;
+    }
+  }
+  .animate-pulse-custom {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  @keyframes ripple {
+    0% {
+      box-shadow: 0 0 0 0 rgba(22, 163, 228, 0.7), 
+                  0 0 0 0 rgba(22, 163, 228, 0.5), 
+                  0 0 0 0 rgba(22, 163, 228, 0.3);
+    }
+    100% {
+      box-shadow: 0 0 0 20px rgba(22, 163, 228, 0), 
+                  0 0 0 40px rgba(22, 163, 228, 0), 
+                  0 0 0 60px rgba(22, 163, 228, 0);
+    }
+  }
+  .animate-ripple {
+    animation: ripple 2s linear infinite;
+  }
+  @keyframes typing-dot {
+    0% {
+      transform: translateY(0px);
+      background-color: #a5f3fc; /* Tailwind cyan-200 */
+    }
+    28% {
+      transform: translateY(-7px);
+      background-color: #22d3ee; /* Tailwind cyan-400 */
+    }
+    44% {
+      transform: translateY(0px);
+      background-color: #a5f3fc; /* Tailwind cyan-200 */
+    }
+  }
+  .animate-typing-dot {
+    animation: typing-dot 1.6s infinite;
+    animation-fill-mode: forwards;
+  }
+  @keyframes slide-in-right {
+    0% {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+    100% {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+  .animate-slide-in-right {
+    animation: slide-in-right 0.3s ease-out forwards;
+  }
+
+  @keyframes slide-in-left-fade {
+    0% {
+      transform: translateX(-50px);
+      opacity: 0;
+    }
+    100% {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+  .animate-slide-in-left-fade {
+    animation: slide-in-left-fade 0.4s ease-out forwards;
+  }
+  @keyframes fill-progress {
+    from { width: 0%; }
+    to { width: 100%; }
+  }
+  .animate-fill-progress {
+    animation: fill-progress 5s linear forwards;
+  }
+</style>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="bg-gray-900">
+  <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js')
+          .then(registration => {
+            console.log('ServiceWorker registration successful with scope: ', registration.scope);
+          })
+          .catch(error => {
+            console.log('ServiceWorker registration failed: ', error);
+          });
+      });
+    }
+  </script>
+</body>
+</html>

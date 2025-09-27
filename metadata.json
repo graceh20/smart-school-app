@@ -1,0 +1,8 @@
+{
+  "name": "Copy 9 of 360 Smart School App",
+  "description": "A hands-free, AI-powered smart school application with a voice-first interface, built with React, TypeScript, and Tailwind CSS.",
+  "requestFramePermissions": [
+    "microphone",
+    "camera"
+  ]
+}
